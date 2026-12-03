@@ -3618,7 +3618,7 @@ function title(){
  if(MP.on||MP.peer)mpClose();
  hidePlaybook();G=null;titleSplash();
  showMenu('<h1>CLASSIC SEASON</h1><h2>HBCU FOOTBALL</h2>'+
- '<p>11-on-11 football with real HBCU rosters from the SWAC, MEAC, CIAA and SIAC. Eight schools, double elimination, one trophy.</p>'+
+ '<p>It\'s Saturday. 11-on-11 football with real HBCU rosters from the SWAC, MEAC, CIAA and SIAC. Eight schools, double elimination, one trophy.</p>'+
  '<button class="mb" data-act="tour">TOURNAMENTS</button><button class="mb alt" data-act="quick">QUICK GAME</button><button class="mb alt" data-act="mp">ONLINE 1v1</button><button class="mb alt" data-act="lvl">LEVEL: '+LVLS[LVL][0]+'</button><button class="mb alt" data-act="how">HOW TO PLAY</button><button class="mb alt" data-act="audio">AUDIO</button>'+titlesHtml());menu.classList.add('tt');
 }
 function how(){
@@ -3629,7 +3629,7 @@ function how(){
  '<p><b>PASSING:</b> After you call it, <b>tap the field or hit A to snap the ball</b>. Your line holds the pocket a few seconds. <b>Tap a receiver</b> on the field (or buttons 1-5) to throw, then steer him to the ball. <b>A</b> = juke, hold <b>TURBO</b> (&#9889;) to sprint faster while the bar lasts. It refills when you let go.</p>'+
  '<p><b>RUNNING:</b> You get the handoff. Follow your blockers, cut with the stick, juke with <b>A</b>, use HEAT.</p>'+
  '<p><b>DEFENSE:</b> Pick a coverage (red = rush, yellow = man, blue = zone). You control one defender. <b>B</b> switches to the next closest, <b>A (TACKLE)</b> dives for a big hit that can force a fumble. Hold <b>TURBO</b> (&#9889;) to run the ball carrier down.</p>'+
- '<p><b>ONLINE 1v1:</b> Main menu, ONLINE 1v1. One player hosts and reads out a 4-digit code, the other joins with it. Both pick a school. You each call a play in secret every down, then the host snaps it. When you are on offense you run and throw, when you are on defense you control a defender. The host\'s phone runs the game, so the host should have the better connection.</p><p><b>LEVEL:</b> On the main menu, pick Freshman, Sophomore, JV or Varsity. It sets the game speed: Freshman is slowest, Varsity is full speed.</p><p><b>TOURNAMENTS:</b> Every conference has its own: SWAC, MEAC, CIAA and SIAC. Eight schools, double elimination, seeded by rating. Pick your school from the conference. Lose once and you drop to the losers bracket, lose twice and you are out. The MEAC has only six schools, so the top-rated teams from other conferences fill the field. If the losers-bracket team beats the undefeated team in the final, they play one more game for the title.</p>'+
+ '<p><b>ONLINE 1v1:</b> Main menu, ONLINE 1v1. One player hosts and reads out a 4-digit code, the other joins with it. Both pick a school. You each call a play in secret every down, then the host snaps it. When you are on offense you run and throw, when you are on defense you control a defender. The host\'s phone runs the game, so the host should have the better connection.</p><p><b>LEVEL:</b> On the main menu, pick Walk-On, Starter, All-Conference or All-American. It sets the game speed: Walk-On is slowest, All-American is full speed.</p><p><b>TOURNAMENTS:</b> Every conference has its own: SWAC, MEAC, CIAA and SIAC. Eight schools, double elimination, seeded by rating. Pick your school from the conference. Lose once and you drop to the losers bracket, lose twice and you are out. The MEAC has only six schools, so the top-rated teams from other conferences fill the field. If the losers-bracket team beats the undefeated team in the final, they play one more game for the title.</p>'+
  '<p><b>HEAT:</b> Fills as you gain yards and make stops. Hit it for your hood\'s star move, or Lockdown on defense.</p>'+
  '<p><b>KEYS:</b> WASD/arrows move, 1-5 throw, Space = A, C or Tab = B, Shift = TURBO, E heat, F flip. On the call screen number keys 1-9 call the play, Q cycles tabs. Tap the \u2606 on a card to save it to MY BOOK, your own custom playbook.</p></div>'+
  '<button class="mb" data-act="title">BACK</button>');
@@ -4319,7 +4319,7 @@ function mpOnData(m){
 }
 window.__SB={setupPlay:function(){setupPlay();},fdLine:fdLine,MP:MP,mpOnData:mpOnData,mpSnap:mpSnap,theme:function(){ac();musNew(.5);MUSMODE=true;try{var d=themePhrase(AC.currentTime+.1,8,108,.04,true);}finally{MUSMODE=false;}return d;},showPB:function(){showPlaybook();},chant:function(k){ac();return chant(k);},vo:{n:function(){return Object.keys(VOB).length;},t:function(){return Object.keys(VOD).length;},ann:ann,left:function(){return AC?VOEND-AC.currentTime:-1;}},tour:{newBr:newBr,progress:progress,pending:pending,setRes:setRes,champion:champion,userLosses:userLosses,mTeams:mTeams,TORD:TORD,get T(){return T;},bracket:bracketScreen,trophy:trophyShow,end:tourEnd},get G(){return G;},update:update,newGame:newGame,choose:choose,IN:IN,TEAMS:TEAMS,draw:draw,syncUI:syncUI,nextPlay:nextPlay,setT:function(t){T=t;},FY:FY,PASS_LIST:PASS_LIST,RUN_LIST:RUN_LIST,DEF_LIST:DEF_LIST,PLAYS:PLAYS,DEFS:DEFS,byRole:byRole,ELIG:ELIG,drawArt:drawArt,showPlaybook:showPlaybook,startTournament:startTournament,OPTS:OPTS,PRESETS:PRESETS,bcost:bcost,TAGS:TAGS,cpuPlay:cpuPlay,cpuDef:cpuDef,kickoff:kickoff,snap:function(){if(G&&G.mode==='set')snapNow();}};
 /* ============ 3D RENDERER (Three.js) : same game logic, new camera + low-poly players ============ */
-var R3=null,FDT=.016,GSPD=1.25,LVL=0,LVLS=[['FRESHMAN',.85],['SOPHOMORE',.95],['JV',1.05],['VARSITY',1.25]];
+var R3=null,FDT=.016,GSPD=1.25,LVL=0,LVLS=[['WALK-ON',.85],['STARTER',.95],['ALL-CONFERENCE',1.05],['ALL-AMERICAN',1.25]];
 try{var sl=+localStorage.getItem('csLvl');LVL=sl>=0&&sl<4&&localStorage.getItem('csLvl')!==null?sl:2;}catch(e){LVL=2;}GSPD=LVLS[LVL][1];
 var LAT=1.3,MS=1.3;
 function X3(x){return (x-360)/PPY;}
@@ -4746,7 +4746,7 @@ function init3D(){
    ctx.fillStyle='#000';ctx.fillRect(0,0,VW,bh);ctx.fillRect(0,VH-bh,VW,bh);
    var sl=Math.min(1,t*3.2),x0=-300*(1-sl*sl*(3-2*sl));ctx.save();ctx.globalAlpha=a;ctx.translate(x0,0);
    ctx.fillStyle='rgba(6,10,24,.92)';ctx.fillRect(0,168,330,58);ctx.fillStyle=T0.color;ctx.fillRect(0,168,6,58);
-   ctx.fillStyle='#ffd23f';ctx.font='800 8px '+FONT;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('CLASSIC SEASON \u00b7 HBCU FOOTBALL',16,177);
+   ctx.fillStyle='#ffd23f';ctx.font='800 8px '+FONT;ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText('SATURDAY \u00b7 CLASSIC SEASON \u00b7 HBCU FOOTBALL',16,177);
    ctx.fillStyle='#fff';ctx.font='900 17px '+FONT;ctx.fillText(T0.name.toUpperCase(),16,195);
    ctx.fillStyle='#8fe3ff';ctx.font='800 9px '+FONT;ctx.fillText('VS',16,208);
    ctx.fillStyle='#fff';ctx.font='900 17px '+FONT;ctx.fillText(T1.name.toUpperCase(),40,208);
