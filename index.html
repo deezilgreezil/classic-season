@@ -153,6 +153,14 @@ h3{margin:6px 0;letter-spacing:2px}
 .ttl{margin-top:10px;font:bold 10px ui-monospace,monospace;color:#ffd23f}.ttl span{display:inline-block;margin:2px;padding:2px 6px;border-radius:3px}
 #trophy{position:fixed;inset:0;z-index:40;background:#04060d}#trophy canvas{position:absolute;inset:0}#trophy .mb{position:absolute;right:3%;bottom:4%;width:auto;padding:8px 18px;margin:0;font-size:13px}
 </style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app-icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Classic Season">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#070b1a">
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});</script>
 </head>
 <body>
 <div id="app">
