@@ -1,0 +1,1544 @@
+{
+ "version": 1,
+ "note": "Original music made for Classic Season. House bands are fictional, not official school fight songs. Add clips: put the MP3 in audio/band/ and add an entry here.",
+ "categories": [
+  "defense_third_down",
+  "drumline",
+  "extrapoint",
+  "fieldgoal",
+  "firstdown",
+  "fourth_quarter",
+  "fumble",
+  "halftime",
+  "interception",
+  "kickoff",
+  "menu",
+  "pregame",
+  "sack",
+  "timeout",
+  "touchdown",
+  "victory"
+ ],
+ "assets": [
+  {
+   "id": "menu_1",
+   "source": "Battle of the Bands.mp3",
+   "path": "audio/band/menu_1.mp3",
+   "category": "menu",
+   "duration": 78.76,
+   "offset": 0.024,
+   "bpm": 92,
+   "loop": true,
+   "loopStart": 0.024,
+   "loopEnd": 78.285,
+   "priority": 1,
+   "volume": 1.05,
+   "archetypes": [
+    "brass_thunder",
+    "showtime_strut"
+   ],
+   "schools": [
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "ECS",
+    "EWU",
+    "FAM",
+    "GRA",
+    "HOW",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MOR",
+    "MRH",
+    "MVS",
+    "PVU",
+    "SCS",
+    "TUS",
+    "UPB"
+   ]
+  },
+  {
+   "id": "halftime_1",
+   "source": "Battle of the Bands.mp3",
+   "path": "audio/band/halftime_1.mp3",
+   "category": "halftime",
+   "duration": 61.95,
+   "offset": 0.034,
+   "bpm": 92,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 6,
+   "volume": 0.82,
+   "archetypes": [
+    "showtime_strut"
+   ],
+   "schools": [
+    "ASU",
+    "BCU",
+    "BOW",
+    "ECS",
+    "EWU",
+    "FAM",
+    "LAN",
+    "LIN",
+    "MRH",
+    "MVS",
+    "TUS",
+    "UPB"
+   ]
+  },
+  {
+   "id": "timeout_1",
+   "source": "Battle of the Bands.mp3",
+   "path": "audio/band/timeout_1.mp3",
+   "category": "timeout",
+   "duration": 21.37,
+   "offset": 0.032,
+   "bpm": 92,
+   "loop": true,
+   "loopStart": 0.032,
+   "loopEnd": 20.902,
+   "priority": 2,
+   "volume": 1.06,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings"
+   ],
+   "schools": [
+    "ALC",
+    "ALN",
+    "BEN",
+    "DSU",
+    "GRA",
+    "HOW",
+    "LIV",
+    "MIL",
+    "MOR",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SOU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "victory_1",
+   "source": "Battle of the Bands.mp3",
+   "path": "audio/band/victory_1.mp3",
+   "category": "victory",
+   "duration": 26.04,
+   "offset": 0.046,
+   "bpm": 92,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 8,
+   "volume": 0.79,
+   "archetypes": [
+    "brass_thunder",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALN",
+    "BEN",
+    "CAU",
+    "CEN",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LIV",
+    "MOR",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SCS",
+    "SHA",
+    "TXS",
+    "VSU"
+   ]
+  },
+  {
+   "id": "pregame_1",
+   "source": "Field Call.mp3",
+   "path": "audio/band/pregame_1.mp3",
+   "category": "pregame",
+   "duration": 25.63,
+   "offset": 0.026,
+   "bpm": 119.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 3,
+   "volume": 0.99,
+   "archetypes": [
+    "brass_thunder",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALN",
+    "BEN",
+    "CAU",
+    "CEN",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LIV",
+    "MOR",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SCS",
+    "SHA",
+    "TXS",
+    "VSU"
+   ]
+  },
+  {
+   "id": "kickoff_1",
+   "source": "Field Call.mp3",
+   "path": "audio/band/kickoff_1.mp3",
+   "category": "kickoff",
+   "duration": 7.99,
+   "offset": 0.024,
+   "bpm": 119.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 3,
+   "volume": 0.97,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SHA",
+    "SOU",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "firstdown_1",
+   "source": "Field Call.mp3",
+   "path": "audio/band/firstdown_1.mp3",
+   "category": "firstdown",
+   "duration": 3.42,
+   "offset": 0.034,
+   "bpm": 119.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 3,
+   "volume": 1.04,
+   "archetypes": [
+    "brass_thunder",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SCS",
+    "SHA",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU"
+   ]
+  },
+  {
+   "id": "firstdown_2",
+   "source": "Field Call.mp3",
+   "path": "audio/band/firstdown_2.mp3",
+   "category": "firstdown",
+   "duration": 4.15,
+   "offset": 0.046,
+   "bpm": 119.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 3,
+   "volume": 1.01,
+   "archetypes": [
+    "drumline_kings",
+    "showtime_strut"
+   ],
+   "schools": [
+    "ALC",
+    "ASU",
+    "BCU",
+    "BOW",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "LAN",
+    "LIN",
+    "MIL",
+    "MRH",
+    "MVS",
+    "SAV",
+    "SOU",
+    "TUS",
+    "UPB",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "q4_1",
+   "source": "Field Call.mp3",
+   "path": "audio/band/q4_1.mp3",
+   "category": "fourth_quarter",
+   "duration": 15.72,
+   "offset": 0.03,
+   "bpm": 119.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 4,
+   "volume": 0.83,
+   "archetypes": [
+    "drumline_kings"
+   ],
+   "schools": [
+    "ALC",
+    "DSU",
+    "MIL",
+    "SAV",
+    "SOU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "fieldgoal_1",
+   "source": "Field Call.mp3",
+   "path": "audio/band/fieldgoal_1.mp3",
+   "category": "fieldgoal",
+   "duration": 7.03,
+   "offset": 0.03,
+   "bpm": 119.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 5,
+   "volume": 0.84,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SHA",
+    "SOU",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "xp_1",
+   "source": "Field Call.mp3",
+   "path": "audio/band/xp_1.mp3",
+   "category": "extrapoint",
+   "duration": 4.08,
+   "offset": 0.046,
+   "bpm": 119.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 4,
+   "volume": 0.88,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SHA",
+    "SOU",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "td_1",
+   "source": "Showdown on the Field.mp3",
+   "path": "audio/band/td_1.mp3",
+   "category": "touchdown",
+   "duration": 12.1,
+   "offset": 0.03,
+   "bpm": 142.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 7,
+   "volume": 1.35,
+   "archetypes": [
+    "drumline_kings",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "CAU",
+    "CEN",
+    "DSU",
+    "FSU",
+    "FVS",
+    "JCS",
+    "JSU",
+    "KYS",
+    "MIL",
+    "NCC",
+    "NSU",
+    "SAV",
+    "SHA",
+    "SOU",
+    "TXS",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "td_2",
+   "source": "Showdown on the Field.mp3",
+   "path": "audio/band/td_2.mp3",
+   "category": "touchdown",
+   "duration": 11.99,
+   "offset": 0.032,
+   "bpm": 142.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 7,
+   "volume": 1.0,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut"
+   ],
+   "schools": [
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "GRA",
+    "HOW",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SOU",
+    "TUS",
+    "UPB",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "td_3",
+   "source": "Showdown on the Field.mp3",
+   "path": "audio/band/td_3.mp3",
+   "category": "touchdown",
+   "duration": 12.68,
+   "offset": 0.046,
+   "bpm": 142.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 7,
+   "volume": 0.8,
+   "archetypes": [
+    "brass_thunder",
+    "showtime_strut"
+   ],
+   "schools": [
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "ECS",
+    "EWU",
+    "FAM",
+    "GRA",
+    "HOW",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MOR",
+    "MRH",
+    "MVS",
+    "PVU",
+    "SCS",
+    "TUS",
+    "UPB"
+   ]
+  },
+  {
+   "id": "int_1",
+   "source": "Showdown on the Field.mp3",
+   "path": "audio/band/int_1.mp3",
+   "category": "interception",
+   "duration": 7.28,
+   "offset": 0.024,
+   "bpm": 142.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 6,
+   "volume": 0.98,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SHA",
+    "SOU",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "fumble_1",
+   "source": "Showdown on the Field.mp3",
+   "path": "audio/band/fumble_1.mp3",
+   "category": "fumble",
+   "duration": 6.67,
+   "offset": 0.034,
+   "bpm": 142.5,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 6,
+   "volume": 0.9,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SHA",
+    "SOU",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "d3_1",
+   "source": "Defensive Stand.mp3",
+   "path": "audio/band/d3_1.mp3",
+   "category": "defense_third_down",
+   "duration": 7.56,
+   "offset": 0.024,
+   "bpm": 136,
+   "loop": true,
+   "loopStart": 0.024,
+   "loopEnd": 7.083,
+   "priority": 3,
+   "volume": 1.48,
+   "archetypes": [
+    "drumline_kings",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "CAU",
+    "CEN",
+    "DSU",
+    "FSU",
+    "FVS",
+    "JCS",
+    "JSU",
+    "KYS",
+    "MIL",
+    "NCC",
+    "NSU",
+    "SAV",
+    "SHA",
+    "SOU",
+    "TXS",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "d3_2",
+   "source": "Defensive Stand.mp3",
+   "path": "audio/band/d3_2.mp3",
+   "category": "defense_third_down",
+   "duration": 7.56,
+   "offset": 0.044,
+   "bpm": 136,
+   "loop": true,
+   "loopStart": 0.044,
+   "loopEnd": 7.103,
+   "priority": 3,
+   "volume": 1.1,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings"
+   ],
+   "schools": [
+    "ALC",
+    "ALN",
+    "BEN",
+    "DSU",
+    "GRA",
+    "HOW",
+    "LIV",
+    "MIL",
+    "MOR",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SOU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "d3_3",
+   "source": "Tackle Line Standoff.mp3",
+   "path": "audio/band/d3_3.mp3",
+   "category": "defense_third_down",
+   "duration": 7.72,
+   "offset": 0.04,
+   "bpm": 133,
+   "loop": true,
+   "loopStart": 0.04,
+   "loopEnd": 7.258,
+   "priority": 3,
+   "volume": 0.89,
+   "archetypes": [
+    "brass_thunder",
+    "showtime_strut"
+   ],
+   "schools": [
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "ECS",
+    "EWU",
+    "FAM",
+    "GRA",
+    "HOW",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MOR",
+    "MRH",
+    "MVS",
+    "PVU",
+    "SCS",
+    "TUS",
+    "UPB"
+   ]
+  },
+  {
+   "id": "sack_1",
+   "source": "Tackle Line Standoff.mp3",
+   "path": "audio/band/sack_1.mp3",
+   "category": "sack",
+   "duration": 4.14,
+   "offset": 0.04,
+   "bpm": 133,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 5,
+   "volume": 1.23,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SHA",
+    "SOU",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "sack_2",
+   "source": "Tackle Line Standoff.mp3",
+   "path": "audio/band/sack_2.mp3",
+   "category": "sack",
+   "duration": 4.18,
+   "offset": 0.048,
+   "bpm": 133,
+   "loop": false,
+   "loopStart": null,
+   "loopEnd": null,
+   "priority": 5,
+   "volume": 1.16,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "CAU",
+    "CEN",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "FSU",
+    "FVS",
+    "GRA",
+    "HOW",
+    "JCS",
+    "JSU",
+    "KYS",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "NCC",
+    "NSU",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SHA",
+    "SOU",
+    "TUS",
+    "TXS",
+    "UPB",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "drum_1",
+   "source": "Stadium Cadence.mp3",
+   "path": "audio/band/drum_1.mp3",
+   "category": "drumline",
+   "duration": 24.6,
+   "offset": 0.042,
+   "bpm": 119.5,
+   "loop": true,
+   "loopStart": 0.042,
+   "loopEnd": 24.142,
+   "priority": 1,
+   "volume": 0.97,
+   "archetypes": [
+    "drumline_kings",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "CAU",
+    "CEN",
+    "DSU",
+    "FSU",
+    "FVS",
+    "JCS",
+    "JSU",
+    "KYS",
+    "MIL",
+    "NCC",
+    "NSU",
+    "SAV",
+    "SHA",
+    "SOU",
+    "TXS",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "drum_2",
+   "source": "Stadium Cadence.mp3",
+   "path": "audio/band/drum_2.mp3",
+   "category": "drumline",
+   "duration": 22.59,
+   "offset": 0.036,
+   "bpm": 119.5,
+   "loop": true,
+   "loopStart": 0.036,
+   "loopEnd": 22.128,
+   "priority": 1,
+   "volume": 0.93,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings",
+    "showtime_strut"
+   ],
+   "schools": [
+    "ALC",
+    "ALN",
+    "ASU",
+    "BCU",
+    "BEN",
+    "BOW",
+    "DSU",
+    "ECS",
+    "EWU",
+    "FAM",
+    "GRA",
+    "HOW",
+    "LAN",
+    "LIN",
+    "LIV",
+    "MIL",
+    "MOR",
+    "MRH",
+    "MVS",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SOU",
+    "TUS",
+    "UPB",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "drum_3",
+   "source": "Stadium Cadence.mp3",
+   "path": "audio/band/drum_3.mp3",
+   "category": "drumline",
+   "duration": 20.58,
+   "offset": 0.024,
+   "bpm": 119.5,
+   "loop": true,
+   "loopStart": 0.024,
+   "loopEnd": 20.108,
+   "priority": 1,
+   "volume": 0.86,
+   "archetypes": [
+    "brass_thunder",
+    "drumline_kings"
+   ],
+   "schools": [
+    "ALC",
+    "ALN",
+    "BEN",
+    "DSU",
+    "GRA",
+    "HOW",
+    "LIV",
+    "MIL",
+    "MOR",
+    "PVU",
+    "SAV",
+    "SCS",
+    "SOU",
+    "VUU",
+    "WSS"
+   ]
+  },
+  {
+   "id": "menu_2",
+   "source": "Stadium Cadence.mp3",
+   "path": "audio/band/menu_2.mp3",
+   "category": "menu",
+   "duration": 68.78,
+   "offset": 0.04,
+   "bpm": 119.5,
+   "loop": true,
+   "loopStart": 0.04,
+   "loopEnd": 68.325,
+   "priority": 1,
+   "volume": 0.9,
+   "archetypes": [
+    "drumline_kings",
+    "old_school_stand"
+   ],
+   "schools": [
+    "AAM",
+    "ALB",
+    "ALC",
+    "CAU",
+    "CEN",
+    "DSU",
+    "FSU",
+    "FVS",
+    "JCS",
+    "JSU",
+    "KYS",
+    "MIL",
+    "NCC",
+    "NSU",
+    "SAV",
+    "SHA",
+    "SOU",
+    "TXS",
+    "VSU",
+    "VUU",
+    "WSS"
+   ]
+  }
+ ],
+ "archetypes": {
+  "brass_thunder": {
+   "name": "Brass Thunder",
+   "desc": "Wall of horns, big sousaphone punches",
+   "intensity": 0.95,
+   "brass": 0.95,
+   "percussion": 0.75,
+   "categories": {
+    "touchdown": [
+     "td_3",
+     "td_2"
+    ],
+    "firstdown": [
+     "firstdown_1"
+    ],
+    "defense_third_down": [
+     "d3_3",
+     "d3_2"
+    ],
+    "drumline": [
+     "drum_3",
+     "drum_2"
+    ],
+    "victory": [
+     "victory_1"
+    ],
+    "pregame": [
+     "pregame_1"
+    ],
+    "timeout": [
+     "timeout_1"
+    ]
+   },
+   "fight1": "menu_1",
+   "fight2": "victory_1",
+   "almaMater": null,
+   "pregameEntrance": "pregame_1",
+   "touchdownCelebration": "td_3",
+   "defensiveCadence": "d3_3",
+   "drumlines": [
+    "drum_3",
+    "drum_2"
+   ]
+  },
+  "drumline_kings": {
+   "name": "Drumline Kings",
+   "desc": "Percussion-first, cadence battles between every play",
+   "intensity": 0.92,
+   "brass": 0.72,
+   "percussion": 0.97,
+   "categories": {
+    "touchdown": [
+     "td_1",
+     "td_2"
+    ],
+    "firstdown": [
+     "firstdown_2"
+    ],
+    "defense_third_down": [
+     "d3_1",
+     "d3_2"
+    ],
+    "drumline": [
+     "drum_1",
+     "drum_2",
+     "drum_3"
+    ],
+    "timeout": [
+     "timeout_1"
+    ]
+   },
+   "fight1": "menu_2",
+   "fight2": "q4_1",
+   "almaMater": null,
+   "pregameEntrance": "pregame_1",
+   "touchdownCelebration": "td_1",
+   "defensiveCadence": "d3_1",
+   "drumlines": [
+    "drum_1",
+    "drum_2",
+    "drum_3"
+   ]
+  },
+  "showtime_strut": {
+   "name": "Showtime Strut",
+   "desc": "Dance-break show band, flashy and loud",
+   "intensity": 1.0,
+   "brass": 0.88,
+   "percussion": 0.88,
+   "categories": {
+    "touchdown": [
+     "td_2",
+     "td_3"
+    ],
+    "firstdown": [
+     "firstdown_2",
+     "firstdown_1"
+    ],
+    "defense_third_down": [
+     "d3_3"
+    ],
+    "drumline": [
+     "drum_2"
+    ],
+    "halftime": [
+     "halftime_1"
+    ]
+   },
+   "fight1": "menu_1",
+   "fight2": "halftime_1",
+   "almaMater": null,
+   "pregameEntrance": "pregame_1",
+   "touchdownCelebration": "td_2",
+   "defensiveCadence": "d3_3",
+   "drumlines": [
+    "drum_2"
+   ]
+  },
+  "old_school_stand": {
+   "name": "Old School Stand",
+   "desc": "Classic stand tunes, steady and proud",
+   "intensity": 0.86,
+   "brass": 0.82,
+   "percussion": 0.8,
+   "categories": {
+    "touchdown": [
+     "td_1"
+    ],
+    "firstdown": [
+     "firstdown_1"
+    ],
+    "defense_third_down": [
+     "d3_1"
+    ],
+    "drumline": [
+     "drum_1"
+    ],
+    "pregame": [
+     "pregame_1"
+    ]
+   },
+   "fight1": "menu_2",
+   "fight2": "victory_1",
+   "almaMater": null,
+   "pregameEntrance": "pregame_1",
+   "touchdownCelebration": "td_1",
+   "defensiveCadence": "d3_1",
+   "drumlines": [
+    "drum_1"
+   ]
+  }
+ },
+ "schools": {
+  "AAM": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Alabama A&M house band"
+  },
+  "ASU": {
+   "archetype": "showtime_strut",
+   "intensity": 0.96,
+   "label": "Alabama State house band"
+  },
+  "ALC": {
+   "archetype": "drumline_kings",
+   "intensity": 0.95,
+   "label": "Alcorn State house band"
+  },
+  "BCU": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Bethune-Cookman house band"
+  },
+  "FAM": {
+   "archetype": "showtime_strut",
+   "intensity": 0.96,
+   "label": "Florida A&M house band"
+  },
+  "GRA": {
+   "archetype": "brass_thunder",
+   "intensity": 0.95,
+   "label": "Grambling State house band"
+  },
+  "JSU": {
+   "archetype": "old_school_stand",
+   "intensity": 0.96,
+   "label": "Jackson State house band"
+  },
+  "MVS": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Mississippi Valley State house band"
+  },
+  "PVU": {
+   "archetype": "brass_thunder",
+   "intensity": 0.96,
+   "label": "Prairie View A&M house band"
+  },
+  "SOU": {
+   "archetype": "drumline_kings",
+   "intensity": 0.96,
+   "label": "Southern house band"
+  },
+  "TXS": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Texas Southern house band"
+  },
+  "UPB": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Arkansas-Pine Bluff house band"
+  },
+  "DSU": {
+   "archetype": "drumline_kings",
+   "intensity": 0.95,
+   "label": "Delaware State house band"
+  },
+  "HOW": {
+   "archetype": "brass_thunder",
+   "intensity": 0.96,
+   "label": "Howard house band"
+  },
+  "MOR": {
+   "archetype": "brass_thunder",
+   "intensity": 0.95,
+   "label": "Morgan State house band"
+  },
+  "NSU": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Norfolk State house band"
+  },
+  "NCC": {
+   "archetype": "old_school_stand",
+   "intensity": 0.96,
+   "label": "North Carolina Central house band"
+  },
+  "SCS": {
+   "archetype": "brass_thunder",
+   "intensity": 0.96,
+   "label": "South Carolina State house band"
+  },
+  "BOW": {
+   "archetype": "showtime_strut",
+   "intensity": 0.96,
+   "label": "Bowie State house band"
+  },
+  "ECS": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Elizabeth City State house band"
+  },
+  "FSU": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Fayetteville State house band"
+  },
+  "JCS": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Johnson C. Smith house band"
+  },
+  "LIN": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Lincoln (PA) house band"
+  },
+  "LIV": {
+   "archetype": "brass_thunder",
+   "intensity": 0.95,
+   "label": "Livingstone house band"
+  },
+  "SHA": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Shaw house band"
+  },
+  "VSU": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Virginia State house band"
+  },
+  "VUU": {
+   "archetype": "drumline_kings",
+   "intensity": 0.96,
+   "label": "Virginia Union house band"
+  },
+  "WSS": {
+   "archetype": "drumline_kings",
+   "intensity": 0.95,
+   "label": "Winston-Salem State house band"
+  },
+  "ALB": {
+   "archetype": "old_school_stand",
+   "intensity": 0.96,
+   "label": "Albany State house band"
+  },
+  "ALN": {
+   "archetype": "brass_thunder",
+   "intensity": 0.95,
+   "label": "Allen house band"
+  },
+  "BEN": {
+   "archetype": "brass_thunder",
+   "intensity": 0.96,
+   "label": "Benedict house band"
+  },
+  "CEN": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Central State house band"
+  },
+  "CAU": {
+   "archetype": "old_school_stand",
+   "intensity": 0.96,
+   "label": "Clark Atlanta house band"
+  },
+  "EWU": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Edward Waters house band"
+  },
+  "FVS": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Fort Valley State house band"
+  },
+  "KYS": {
+   "archetype": "old_school_stand",
+   "intensity": 0.95,
+   "label": "Kentucky State house band"
+  },
+  "LAN": {
+   "archetype": "showtime_strut",
+   "intensity": 0.94,
+   "label": "Lane house band"
+  },
+  "MIL": {
+   "archetype": "drumline_kings",
+   "intensity": 0.95,
+   "label": "Miles house band"
+  },
+  "MRH": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Morehouse house band"
+  },
+  "SAV": {
+   "archetype": "drumline_kings",
+   "intensity": 0.95,
+   "label": "Savannah State house band"
+  },
+  "TUS": {
+   "archetype": "showtime_strut",
+   "intensity": 0.95,
+   "label": "Tuskegee house band"
+  }
+ }
+}
