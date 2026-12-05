@@ -617,3 +617,138 @@ Source: https://goldentigersports.com/sports/football/roster
 - OL #72 Kaleob Onyeahialam (Jr.)
 - OL #74 Evan Ashford (Jr.)
 
+
+## Tennessee State (OVC-Big South) - OVR 81
+Source: https://tsutigers.com/sports/football/roster/2025
+
+- QB #10 Byron McNair (Jr.)
+- RB #1 Kendric Rhymes (Gr.)
+- TE #86 Christian Jones (Sr.)
+- WR #17 Justin Hughes (Sr.)
+- WR #9 Brock Montgomery (So.)
+- WR #14 Tyson Edwards (R-So.)
+- OL #69 KJ McCou (R-Sr.)
+- OL #56 Anthony Smith (Gr.)
+- OL #66 Kennedy Wilbert (Gr.)
+- OL #58 Shamar Crawford (R-Jr.)
+- OL #73 Joel Van-Tagoe (Jr.)
+
+## Hampton (CAA) - OVR 79
+Source: https://hamptonpirates.com/sports/football/roster/2025
+
+- QB #1 Isaiah Freeman (Sr.)
+- RB #8 Ja'Quan Snipes (Gr.)
+- TE #10 TK Paisant (Gr.)
+- WR #7 Tae'Shaun Johnson (R-Sr.)
+- WR #15 Isaiah Smith (R-Jr.)
+- WR #0 Maxwell Moss (Jr.)
+- OL #50 Ta'von Burrows (R-Sr.)
+- OL #76 Sam Young III (Sr.)
+- OL #53 Aaron Garnett (R-Jr.)
+- OL #74 Damaurius Stewart (R-Jr.)
+- OL #75 Omari Allen (R-Jr.)
+
+## North Carolina A&T (CAA) - OVR 77
+Source: https://ncataggies.com/sports/football/roster/2025
+
+- QB #10 N. Sanders (R-Jr.)
+- RB #35 W. Graves (R-Sr.)
+- TE #6 A. Bell (R-Jr.)
+- WR #80 T. Brown (R-Sr.)
+- WR #2 J. Warren (R-Sr.)
+- WR #3 A. Jones (R-Jr.)
+- OL #55 J. Cannon Jr. (R-Sr.)
+- OL #59 K. Sharpe (R-Sr.)
+- OL #57 K. Culberson (R-Jr.)
+- OL #65 A. Dorsey (Jr.)
+- OL #70 T. Garcia (Jr.)
+
+## Langston (Sooner Athletic (NAIA)) - OVR 71
+Source: https://www.langstonsports.com/sports/football/roster/2025
+
+- QB #9 A. Hooper (Jr.)
+- RB #11 D. Hamilton (Sr.)
+- TE #28 L. Green (Sr.)
+- WR #6 G. Martin (Sr.)
+- WR #17 J. Hamilton (Sr.)
+- WR #18 J. Hollins (Sr.)
+- OL #61 V. Alcime (Jr.)
+- OL #64 J. Reed (Jr.)
+- OL #79 A. Dixon (So.)
+- OL #62 Z. Harris-Gulley (So.)
+- OL #51 K. Lee (So.)
+
+## Texas College (Sooner Athletic (NAIA)) - OVR 66
+Source: NAIA stats 2025 box scores (starters and participation), naiastats.prestosports.com; the school roster site blocks automated access. Isley Jackson is a WR starter used in the TE slot.
+
+- QB #1 Broderick Brown
+- RB #3 Demeico Barnes
+- TE #88 Isley Jackson
+- WR #15 Tylan Crochett
+- WR #14 Jalen Jackson
+- WR #18 Jayden Nichols
+- OL #55 Xavier Lewis
+- OL #63 Jaxon Roberson
+- OL #70 Jayden Robinson
+- OL #74 Emery Boleware
+- OL #77 Vaidan Kincaide
+
+## Lincoln (MO) (GLVC) - OVR 72
+Source: https://lubluetigers.com/sports/football/roster/2025
+
+- QB #10 W. King III (Sr.)
+- RB #2 JaDarrius Thomas (Sr.)
+- TE #34 K. Niebuhr (Sr.)
+- WR #11 A. Camarillo (Sr.)
+- WR #19 W. Corbitt (Sr.)
+- WR #3 M. Harris (Jr.)
+- OL #54 J. James (Sr.)
+- OL #72 P. Atkins (Sr.)
+- OL #58 J. Garth (Jr.)
+- OL #64 T. Smith (Jr.)
+- OL #73 T. Curry (Jr.)
+
+## West Virginia State (Mountain East) - OVR 75
+Source: https://wvsuyellowjackets.com/sports/football/roster/2025
+
+- QB #10 K. Jackson (Jr.)
+- RB #5 J. Pessoa (Sr.)
+- TE #15 M. Humphrey (Sr.)
+- WR #3 T. Gregory (Sr.)
+- WR #9 D. Washington (Gr.)
+- WR #1 A. Ary (Jr.)
+- OL #56 J. Hutchison (Sr.)
+- OL #70 D. Dawson (Sr.)
+- OL #71 S. McWhite (Sr.)
+- OL #65 D. Hall (Jr.)
+- OL #69 L. Bartholomew (Jr.)
+
+## Virginia-Lynchburg (Independent) - OVR 62
+Source: Starters from the 10/11/2025 Morgan State box score (morganstatebears.com); the VUL athletics site blocks automated access. Jacob Newman (scored their TD) is used in the TE slot.
+
+- QB #9 Max Zavala
+- RB #0 Tim Newman Jr.
+- TE #1 Jacob Newman
+- WR #4 Montell Wright
+- WR #13 Demetris McKelvy
+- WR #40 Terrel Ashley
+- OL #55 Madjou JuBa
+- OL #72 Ademola Owodunni
+- OL #74 Xander Smith
+- OL #77 Intidy Johnson
+- OL #78 Christopher Mabry
+
+## Bluefield State (CIAA) - OVR 72
+Source: https://gobstate.com/sports/football/roster/2025
+
+- QB #10 Isiah Teal (R-So.)
+- RB #17 Markaden Bryant (Sr.)
+- TE #88 Zi'on Dixon (Jr.)
+- WR #83 Jaiden Figaro (Jr.)
+- WR #85 Ja'Shawn Harris (Jr.)
+- WR #6 RJ Hairston (So.)
+- OL #57 Caden Johnson (Sr.)
+- OL #70 Mateo Revert (Jr.)
+- OL #52 Ahmad Wilson (Jr.)
+- OL #75 Tamari Mason (So.)
+- OL #65 Mohamed Kane (So.)

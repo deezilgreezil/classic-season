@@ -1539,6 +1539,51 @@
    "archetype": "showtime_strut",
    "intensity": 0.95,
    "label": "Tuskegee house band"
+  },
+  "TSU": {
+   "archetype": "showtime_strut",
+   "intensity": 0.96,
+   "label": "Tennessee State house band"
+  },
+  "HAM": {
+   "archetype": "old_school_stand",
+   "intensity": 0.94,
+   "label": "Hampton house band"
+  },
+  "NCA": {
+   "archetype": "brass_thunder",
+   "intensity": 0.97,
+   "label": "North Carolina A&T house band"
+  },
+  "LGU": {
+   "archetype": "drumline_kings",
+   "intensity": 0.92,
+   "label": "Langston house band"
+  },
+  "TXC": {
+   "archetype": "old_school_stand",
+   "intensity": 0.9,
+   "label": "Texas College house band"
+  },
+  "LMO": {
+   "archetype": "brass_thunder",
+   "intensity": 0.92,
+   "label": "Lincoln (MO) house band"
+  },
+  "WVS": {
+   "archetype": "drumline_kings",
+   "intensity": 0.93,
+   "label": "West Virginia State house band"
+  },
+  "VUL": {
+   "archetype": "drumline_kings",
+   "intensity": 0.9,
+   "label": "Virginia-Lynchburg house band"
+  },
+  "BSU": {
+   "archetype": "old_school_stand",
+   "intensity": 0.92,
+   "label": "Bluefield State house band"
   }
  }
 }
