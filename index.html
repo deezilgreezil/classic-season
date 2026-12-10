@@ -2787,7 +2787,7 @@ function setupPlay(){
 }
 function place(play,defn){
  var o=G.off,d=1-o,dr=dirOf(o),los=G.los,off=G.pl[o],def=G.pl[d];
- function P(p,fwd,y,f,role){p.x=los+dr*fwd*PPY;p.y=clamp(y,FT+6,FB-6);p.vx=p.vy=0;p.stun=p.tcd=p.jk=p.jcd=p.dive=p.blk=p.thr=p.catchT=p.lyT=p.broke=p.phased=0;p.route=null;p.ri=0;p.rdx=undefined;p.leap=0;p.jsg=0;p.path=null;p.pi=0;p.lying=false;p.caught=false;
+ function P(p,fwd,y,f,role){p.x=los+dr*fwd*PPY;p.y=clamp(y,FT+6,FB-6);p.vx=p.vy=0;p.stun=p.tcd=p.jk=p.jcd=p.dive=p.blk=p.thr=p.catchT=p.lyT=p.broke=p.phased=0;p.fitX=null;p.fitId=null;p.route=null;p.ri=0;p.rdx=undefined;p.leap=0;p.jsg=0;p.path=null;p.pi=0;p.lying=false;p.caught=false;
   p.beat=false;p.beatAt=99;p.btgt=null;p.job=null;p.face=f;p.anim=p.ph0||0;p.sa=(p.ph0||0)*1.27;p.accSm=0;p.turnSm=0;p.prevSp=0;p.prevHd=0;p.role=role;}
  off.forEach(function(p,i){var r=ORD[i];if(OLY[r]!==undefined)P(p,-.8,OLY[r]+SHY(),dr,r);else P(p,play.pos[r][0],FY(play.pos[r][1]),dr,r);});
  def.forEach(function(p,i){var r=DORD[i];var f=defn.form[r];P(p,f[0],FY(f[1]),-dr,r);p.job=defn.jobs[r];});
@@ -2871,7 +2871,7 @@ function speedOf(p){
  }
  if(p.dive>0)s*=2.3;
  if(p.jk>0)s*=1.1;
- if(p.blk>0)s*=p.blkS?.12:.35;
+ if(p.blk>0)s*=p.blkS?.22:.36;
  if(p.stumble>0)s*=.45;
  if(p.stun>0)s=0;
  return s;
@@ -2920,11 +2920,17 @@ function assignBlocks(){
  });
 }
 function aiBlocker(p,dt){
- var dr=dirOf(p.team),t=p.btgt;
- if(t)steer(p,t.x-dr*5,t.y,1.15,dt,10);
+ var dr=dirOf(p.team),t=p.btgt,pass=G.mode!=='run';
+ if(t&&!t.beat&&!t.lying){
+  var id=t.team+'_'+t.i;
+  if(p.fitId!==id||p.fitX==null){p.fitId=id;p.fitX=t.x-dr*(pass?6:4);p.fitY=t.y;}
+  p.fitY+=clamp(t.y-p.fitY,-.4,.4);
+  p.fitX+=pass?-dr*.1:dr*.16;
+  steer(p,p.fitX,p.fitY,pass?.85:1,dt,7);
+ }
  else if(G.mode==='run'&&G.carrier&&p!==G.carrier)steer(p,G.carrier.x+dr*30,p.y,.7,dt,5);
- else{var qb=byRole(p.team,'QB'),hb=null,hd=60;G.pl[1-p.team].forEach(function(d){if(!d.lying&&d.job&&(d.job.t==='rush'||(d.job.t==='blitz'&&G.t0>=d.job.at))){var q=dist(p,d);if(q<hd){hd=q;hb=d;}}});
-  if(hb)steer(p,hb.x-dr*5,hb.y,.75,dt,8);else if(qb)steer(p,qb.x+dr*16,qb.y+(p.y-qb.y)*.85+Math.sin(G.st*2.6+p.i)*5,.4,dt,6);else steer(p,p.x,p.y,0,dt);}
+ else{var qb=byRole(p.team,'QB'),hb=null,hd=60;G.pl[1-p.team].forEach(function(d){if(!d.lying&&!d.beat&&d.job&&(d.job.t==='rush'||(d.job.t==='blitz'&&G.t0>=d.job.at))){var q=dist(p,d);if(q<hd){hd=q;hb=d;}}});
+  if(hb)steer(p,hb.x-dr*6,hb.y,.8,dt,8);else if(qb)steer(p,qb.x+dr*16,qb.y+(p.y-qb.y)*.85+Math.sin(G.st*2.6+p.i)*5,.4,dt,6);else steer(p,p.x,p.y,0,dt);}
 }
 function aiDefender(p,dt){
  var o=G.off,dr=dirOf(o),qb=byRole(o,'QB'),tgt=G.carrier||qb,J=p.job;
@@ -3399,7 +3405,7 @@ function update(dt){
  G.pl[offT].forEach(function(b){
   if(b===G.carrier)return;
   G.pl[1-offT].forEach(function(d){if(!d.beat&&dist(b,d)<13)d.blk=.2;});
-  if(b.btgt&&!b.btgt.beat&&dist(b,b.btgt)<22){b.btgt.blk=.2;b.btgt.blkS=G.mode==='drop';}
+  if(b.btgt&&!b.btgt.beat){b.btgt.blk=.2;b.btgt.blkS=G.mode==='drop';}
  });
  all.forEach(function(p){
   if(p===G.ctrl){
@@ -3469,17 +3475,22 @@ function update(dt){
 function engage(dt){
  var all=G.pl[0].concat(G.pl[1]);for(var i=0;i<all.length;i++){var p=all[i];if(p.engT>0)p.engT-=dt;if(p.swim>0)p.swim-=dt;if(p.sarm>0)p.sarm-=dt;}
  if(!(G.mode==='drop'||G.mode==='run'||G.mode==='fly'))return;
- var offT=G.carrier?G.carrier.team:(G.flight?G.flight.qb.team:G.off),pass=G.mode!=='run';
+ var offT=G.carrier?G.carrier.team:(G.flight?G.flight.qb.team:G.off),pass=G.mode!=='run',dr=dirOf(offT);
  G.pl[offT].forEach(function(b){var d=b.btgt,jam=false;
   if(!d&&G.mode==='drop'&&G.t0<.6&&!b.big&&b.role!=='QB'&&b!==G.carrier){G.pl[1-offT].forEach(function(c){if(c.job&&c.job.t==='man'&&byRole(offT,c.job.on)===b&&dist(b,c)<16)d=c;});jam=!!d;}
   if(!d||b===G.carrier||b.lying||d.lying||d.beat||d===G.carrier)return;
-  var dx=d.x-b.x,dy=d.y-b.y,dd=Math.hypot(dx,dy);if(dd>radOf(b)+radOf(d)+3)return;
-  var nx=dx/(dd||1),ny=dy/(dd||1),tx=-ny,ty=nx,k=(b.i*7+d.i*3)%10,ph=G.st*(2.2+k*.13)+k;
-  b.engT=d.engT=.2;b.engO=d;d.engO=b;
-  var surge=Math.sin(ph*2.1)*14+Math.sin(ph*5.3)*6,sway=Math.sin(ph*1.3)*10,dp=(b.pow||.5)-(d.pow||.5);
-  var give=jam?-10:pass?(-4+dp*12):(9+dp*20),vx=nx*(surge+give)+tx*sway,vy=ny*(surge+give)+ty*sway;
-  b.x+=vx*dt;b.y+=vy*dt;d.x+=vx*dt;d.y+=vy*dt;b.y=clamp(b.y,FT+6,FB-6);d.y=clamp(d.y,FT+6,FB-6);
-  if(jam&&G.t0>.45){b.swim=.4;}
+  var dx=d.x-b.x,dy=d.y-b.y,dd=Math.hypot(dx,dy);
+  if(dd>34)return;
+  var nx=dx/(dd||1),ny=dy/(dd||1),dp=(b.pow||.5)-(d.pow||.5);
+  b.engT=d.engT=.16;b.engO=d;d.engO=b;
+  var past=(b.x-d.x)*dr,lip=d.team===1?([11,9.5,8,6.5][LVL]||8):8.5;
+  if(!jam&&G.t0>.7&&past>6&&Math.abs(d.y-b.y)>lip){d.beat=true;d.swim=.35;return;}
+  if(pass){var rush=-d.vx*dr;if(rush>10)d.vx+=dr*(rush-10);var ba=b.vx*dr;b.vx+=dr*(clamp(-4+dp*3,-9,-1)-ba)*.2;}
+  else{var along=d.vx*dr,drive=clamp(52+dp*16,36,68);d.vx+=dr*(drive-along)*.55;if(d.vy>16)d.vy=16;else if(d.vy<-16)d.vy=-16;}
+  var gap=radOf(b)+radOf(d)+1;
+  if(dd<gap){var push=(gap-dd)*.5;b.x-=nx*push*.4;b.y-=ny*push*.4;d.x+=nx*push*.6;d.y+=ny*push*.6;}
+  b.y=clamp(b.y,FT+6,FB-6);d.y=clamp(d.y,FT+6,FB-6);
+  if(jam&&G.t0>.45)b.swim=.35;
  });
 }
 function radOf(p){return p.big?6:5.2;}
@@ -3540,10 +3551,13 @@ function collide(all){
      var tx=-ny,ty=nx,vta=a.vx*tx+a.vy*ty,vtb=b.vx*tx+b.vy*ty,trel=vta-vtb,fimp=trel*.25;
      a.vx-=tx*fimp*wa;a.vy-=ty*fimp*wa;b.vx+=tx*fimp*wb;b.vy+=ty*fimp*wb;
     }
-    /* engaged block: the blocker mirrors his man so the block sticks */
-    if(a.btgt===b||b.btgt===a){
-     var bk=a.btgt===b?a:b,tg=bk===a?b:a,gb=.25;
-     bk.vx+=(tg.vx-bk.vx)*gb;bk.vy+=(tg.vy-bk.vy)*gb;
+    /* a block is a push along the pads, not a hand that copies the other man's feet */
+    if(opp&&(a.btgt===b||b.btgt===a)&&a!==cr&&b!==cr){
+     var bk=a.btgt===b?a:b,tg=bk===a?b:a,odr=dirOf(bk.team);
+     var through=-(tg.vx*odr),cap=G.mode==='run'?26:14;
+     if(through>cap)tg.vx+=odr*(through-cap);
+     var slide=tg.vy,slim=G.mode==='run'?36:22;
+     if(slide>slim)tg.vy=slim;else if(slide<-slim)tg.vy=-slim;
     }
     /* hard hits read: weaker man stumbles, dust, shake on a big hit on the carrier */
     if(rel>42){
