@@ -226,6 +226,108 @@ var ownOf=function(t){return t===0?GL_L:GL_R;};
 var rnd=Math.random;
 var pick=function(a){return a[Math.floor(rnd()*a.length)];};
 function isSmall(){return Math.min(window.innerWidth||9999,window.innerHeight||9999)<560||/Mobi|Android|iPhone|iPad/.test(navigator.userAgent||'');}
+/* Picture quality. Low is what a phone got before, and it is also the answer when we are not sure.
+   Auto picks a tier, then the frame loop can step it down and back up. High and Low are manual. */
+var QORDER=['low','mid','high'];
+var QSPEC={
+ low:{dpr:1.5,aa:0,grass:3200,pose:220,pxb:6.5e5,pxbMax:9e5},
+ mid:{dpr:2,aa:0,grass:7000,pose:520,pxb:1.15e6,pxbMax:1.4e6},
+ high:{dpr:2.5,aa:1,grass:14000,pose:1e9,pxb:1.7e6,pxbMax:1.7e6}
+};
+var Q={name:'low',dpr:1.5,aa:0,grass:3200,pose:220,pxb:6.5e5,pxbMax:9e5};
+var QOVR='auto',QDET='low',QSTEP=0,QBAD=0,QGOOD=0,QCOOL=0,QSIG=null;
+try{var _qq=localStorage.getItem('csQual');if(_qq==='high'||_qq==='low'||_qq==='auto')QOVR=_qq;}catch(e){}
+function pickTier(s){
+ s=s||{};
+ if(s.webgl===false)return 'low';
+ var gpu=String(s.gpu||'').toLowerCase();
+ var weak=/swiftshader|llvmpipe|softpipe|microsoft basic|mali-4|mali-t|powervr|sgx|intel hd|adreno \(tm\) [345]|adreno [345]\d\d|adreno \(tm\) 6[0-2]|adreno 6[0-2]|apple a([1-9]|1[0-2])\b/.test(gpu);
+ var strong=/adreno \(tm\) [7-9]|adreno [7-9]|mali-g[7-9]|immortalis|apple a1[7-9]|apple a[2-9][0-9]|apple m[1-9]|geforce|rtx |radeon rx/.test(gpu);
+ var midgpu=/adreno \(tm\) 6|adreno 6\d\d|mali-g[56]/.test(gpu);
+ if(weak)return 'low';
+ var mem=s.mem;
+ if(mem!=null&&mem<=2)return 'low';
+ if(s.maxTex&&s.maxTex<2048&&!strong)return 'low';
+ var bench=s.bench,cores=s.cores|0,shortPx=s.shortPx|0,dpr=s.dpr||0;
+ var slow=bench!=null&&bench>=22,fast=bench!=null&&bench<=10,ok=bench!=null&&bench<=16;
+ if(slow&&!strong)return 'low';
+ if(strong&&!slow){if(mem!=null&&mem<=3)return 'mid';return 'high';}
+ if(fast&&cores>=6&&shortPx>=1080&&dpr>=2)return 'high';
+ if(midgpu&&!slow)return bench!=null&&bench>18?'low':'mid';
+ if(ok&&(cores>=4||shortPx>=900))return 'mid';
+ if(mem!=null&&mem>=8&&cores>=8)return 'mid';
+ return 'low';
+}
+function probeGL(){
+ var out={webgl:false,gpu:'',maxTex:0,bench:null},gl=null;
+ try{
+  var c=document.createElement('canvas');c.width=c.height=32;
+  gl=c.getContext('webgl',{antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
+  if(!gl)return out;
+  out.webgl=true;
+  var dbg=gl.getExtension('WEBGL_debug_renderer_info');
+  if(dbg){try{out.gpu=String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)||'');}catch(e){}}
+  try{out.maxTex=gl.getParameter(gl.MAX_TEXTURE_SIZE)||0;}catch(e){}
+  var vs=gl.createShader(gl.VERTEX_SHADER);
+  gl.shaderSource(vs,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);gl_PointSize=1.;}');
+  gl.compileShader(vs);
+  var fs=gl.createShader(gl.FRAGMENT_SHADER);
+  gl.shaderSource(fs,'precision lowp float;void main(){gl_FragColor=vec4(1.,0.,0.,1.);}');
+  gl.compileShader(fs);
+  if(!gl.getShaderParameter(vs,gl.COMPILE_STATUS)||!gl.getShaderParameter(fs,gl.COMPILE_STATUS))return out;
+  var prog=gl.createProgram();
+  gl.attachShader(prog,vs);gl.attachShader(prog,fs);gl.linkProgram(prog);
+  if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return out;
+  gl.useProgram(prog);
+  var buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  var n=4096,a=new Float32Array(n*2),i;for(i=0;i<a.length;i++)a[i]=(i%7)*0.01-0.3;
+  gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(prog,'p');
+  gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.viewport(0,0,32,32);
+  var t0=performance.now(),k;
+  for(k=0;k<5;k++){gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.POINTS,0,n);}
+  gl.finish();
+  out.bench=(performance.now()-t0)/5;
+ }catch(e){}
+ try{if(gl){var lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();}}catch(e){}
+ return out;
+}
+function qSignals(probe){
+ var dpr=window.devicePixelRatio||1,sw=(window.screen&&screen.width)||window.innerWidth||0,sh=(window.screen&&screen.height)||window.innerHeight||0;
+ return {gpu:probe&&probe.gpu||'',webgl:probe?probe.webgl:false,maxTex:probe&&probe.maxTex||0,bench:probe?probe.bench:null,mem:(typeof navigator!=='undefined'&&navigator.deviceMemory!=null)?navigator.deviceMemory:null,cores:(typeof navigator!=='undefined'&&navigator.hardwareConcurrency)||0,dpr:dpr,shortPx:Math.min(sw,sh)*dpr};
+}
+function qIndex(){
+ if(QOVR==='low')return 0;
+ var base=QOVR==='high'?2:QORDER.indexOf(QDET);
+ if(base<0)base=0;
+ var i=base+QSTEP;if(i<0)i=0;if(i>2)i=2;return i;
+}
+function qApply(){
+ var spec=QSPEC[QORDER[qIndex()]];
+ Q.name=QORDER[qIndex()];Q.dpr=spec.dpr;Q.aa=spec.aa;Q.grass=spec.grass;Q.pose=spec.pose;Q.pxb=spec.pxb;Q.pxbMax=spec.pxbMax;
+}
+function qLabel(){return QOVR==='auto'?('AUTO · '+Q.name.toUpperCase()):QOVR.toUpperCase();}
+function bootQuality(){
+ var probe={webgl:false,gpu:'',maxTex:0,bench:null};
+ try{probe=probeGL();}catch(e){}
+ QSIG=qSignals(probe);
+ try{QDET=pickTier(QSIG);}catch(e){QDET='low';}
+ QSTEP=0;QBAD=0;QGOOD=0;qApply();
+}
+function qWatch(fts,now){
+ if(QOVR==='low')return;
+ if(now<QCOOL)return;
+ var base=QOVR==='high'?2:QORDER.indexOf(QDET);if(base<0)base=0;
+ var cur=base+QSTEP;if(cur<0)cur=0;if(cur>2)cur=2;
+ if(fts>22){QBAD++;QGOOD=0;}
+ else if(fts<12){QGOOD++;QBAD=0;}
+ else if(fts<=18){if(QSTEP<0)QGOOD++;QBAD=0;}
+ else{QBAD=0;QGOOD=0;}
+ if(QBAD>=2&&cur>0){QSTEP--;qApply();try{if(typeof PXB!=='undefined'&&PXB>Q.pxb)PXB=Q.pxb;}catch(e){}QBAD=0;QGOOD=0;QCOOL=now+5000;}
+ else if(QGOOD>=4&&((QSTEP<0)||(QOVR==='auto'&&fts<12&&cur<2))){QSTEP++;qApply();QBAD=0;QGOOD=0;QCOOL=now+5000;}
+}
+bootQuality();
 function hs(n){var x=Math.imul(n^0x9e3779b9,0x85ebca6b);x^=x>>>13;x=Math.imul(x,0xc2b2ae35);x^=x>>>16;return (x>>>0)/4294967296;}
 function strHash(s){var h=7;for(var i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return h>>>0;}
 
@@ -4126,7 +4228,7 @@ function title(){
  hidePlaybook();G=null;titleSplash();
  showMenu('<h1>CLASSIC SEASON</h1><h2>HBCU FOOTBALL</h2>'+
  '<p>It\'s Saturday. 11-on-11 football with real HBCU rosters from the SWAC, MEAC, CIAA and SIAC. Eight schools, double elimination, one trophy.</p>'+
- '<button class="mb" data-act="tour">TOURNAMENTS</button><button class="mb alt" data-act="quick">QUICK GAME</button><button class="mb alt" data-act="mp">ONLINE 1v1</button><button class="mb alt" data-act="lvl">LEVEL: '+LVLS[LVL][0]+'</button><button class="mb alt" data-act="how">HOW TO PLAY</button><button class="mb alt" data-act="audio">AUDIO</button>'+titlesHtml());menu.classList.add('tt');
+ '<button class="mb" data-act="tour">TOURNAMENTS</button><button class="mb alt" data-act="quick">QUICK GAME</button><button class="mb alt" data-act="mp">ONLINE 1v1</button><button class="mb alt" data-act="lvl">LEVEL: '+LVLS[LVL][0]+'</button><button class="mb alt" data-act="qual">QUALITY: '+qLabel()+'</button><button class="mb alt" data-act="how">HOW TO PLAY</button><button class="mb alt" data-act="audio">AUDIO</button>'+titlesHtml());menu.classList.add('tt');
 }
 function how(){
  showMenu('<h3>HOW TO PLAY</h3><div class="how">'+
@@ -4136,7 +4238,7 @@ function how(){
  '<p><b>PASSING:</b> After you call it, <b>tap the field or hit A to snap the ball</b>. Your line holds the pocket a few seconds. <b>Tap a receiver</b> on the field (or buttons 1-5) to throw, then steer him to the ball. <b>A</b> = juke, hold <b>TURBO</b> (&#9889;) to sprint faster while the bar lasts. It refills when you let go.</p>'+
  '<p><b>RUNNING:</b> You get the handoff. Follow your blockers, cut with the stick, juke with <b>A</b>, use HEAT.</p>'+
  '<p><b>DEFENSE:</b> Pick a coverage (red = rush, yellow = man, blue = zone). You control one defender. <b>B</b> switches to the next closest, <b>A (TACKLE)</b> dives for a big hit that can force a fumble. Hold <b>TURBO</b> (&#9889;) to run the ball carrier down.</p>'+
- '<p><b>ONLINE 1v1:</b> Main menu, ONLINE 1v1. One player hosts and reads out a 4-digit code, the other joins with it. Both pick a school. You each call a play in secret every down, then the host snaps it. When you are on offense you run and throw, when you are on defense you control a defender. The host\'s phone runs the game, so the host should have the better connection.</p><p><b>LEVEL:</b> On the main menu, pick Walk-On, Starter, All-Conference or All-American. Walk-On is a little slower and the other team misses tackles, throws late and calls softer coverages. All-American is full speed: they fit runs, contest catches and take the ball away.</p><p><b>TOURNAMENTS:</b> Every conference has its own: SWAC, MEAC, CIAA and SIAC. Eight schools, double elimination, seeded by rating. Pick your school from the conference. Lose once and you drop to the losers bracket, lose twice and you are out. The MEAC has only six schools, so the top-rated teams from other conferences fill the field. If the losers-bracket team beats the undefeated team in the final, they play one more game for the title.</p>'+
+ '<p><b>ONLINE 1v1:</b> Main menu, ONLINE 1v1. One player hosts and reads out a 4-digit code, the other joins with it. Both pick a school. You each call a play in secret every down, then the host snaps it. When you are on offense you run and throw, when you are on defense you control a defender. The host\'s phone runs the game, so the host should have the better connection.</p><p><b>LEVEL:</b> On the main menu, pick Walk-On, Starter, All-Conference or All-American. Walk-On is a little slower and the other team misses tackles, throws late and calls softer coverages. All-American is full speed: they fit runs, contest catches and take the ball away.</p><p><b>QUALITY:</b> Auto, High, or Low on the main menu. Auto checks the graphics chip, memory, and a short speed test, then eases the picture down if the frame rate slips and brings it back when the frames are steady. A phone we cannot identify stays on the lighter picture. Antialiasing is chosen when the game opens, so a High or Low choice fully applies the next time you load the page. Detail and sharpness change right away.</p><p><b>TOURNAMENTS:</b> Every conference has its own: SWAC, MEAC, CIAA and SIAC. Eight schools, double elimination, seeded by rating. Pick your school from the conference. Lose once and you drop to the losers bracket, lose twice and you are out. The MEAC has only six schools, so the top-rated teams from other conferences fill the field. If the losers-bracket team beats the undefeated team in the final, they play one more game for the title.</p>'+
  '<p><b>HEAT:</b> Fills as you gain yards and make stops. Hit it for your hood\'s star move, or Lockdown on defense.</p>'+
  '<p><b>CONTROLLER:</b> The stick moves. <b>A</b> and <b>B</b> are the red A and blue B buttons on screen. When you can throw, A, B, X, Y and RB throw to receivers 1 to 5 (each button shows its letter). <b>LB</b> = HEAT, <b>RT</b> = TURBO, Start = pause.</p><p><b>HALFTIME SHOW:</b> Both house bands take the field at the half. Press <b>A</b> to JOIN THE BAND and hit A, B, X and Y on the beat (keys A, B, X, Y or D, F, J, K) to build HEAT, or <b>B</b> to skip the show.</p><p><b>KEYS:</b> WASD/arrows move, 1-5 throw, Space = A, C or Tab = B, Shift = TURBO, E heat, F flip. On the call screen number keys 1-9 call the play, Q cycles tabs. Tap the \u2606 on a card to save it to MY BOOK, your own custom playbook.</p></div>'+
  '<button class="mb" data-act="title">BACK</button>');
@@ -4392,6 +4494,7 @@ menu.addEventListener('click',function(e){
  else if(a==='audio')CSA.settings();
  else if(a==='title')title();
  else if(a==='lvl'){LVL=(LVL+1)%4;GSPD=LVLS[LVL][1];try{localStorage.setItem('csLvl',LVL);}catch(e){}title();}
+ else if(a==='qual'){QOVR=QOVR==='auto'?'high':QOVR==='high'?'low':'auto';QSTEP=0;QBAD=0;QGOOD=0;try{localStorage.setItem('csQual',QOVR);}catch(e){}qApply();try{if(typeof PXB!=='undefined')PXB=Q.pxb;}catch(e){}title();}
  else if(a==='pick'){if(MODE==='mp')mpPicked(+b.getAttribute('data-i'));else startTournament(+b.getAttribute('data-i'));}
  else if(a==='opp')kickoff(+b.getAttribute('data-i'));
  else if(a==='opt'){var sl=+b.getAttribute('data-s'),oi=+b.getAttribute('data-o'),nb=T.build.slice();nb[sl]=oi;if(bcost(nb)<=CAP){T.build=nb;buildScreen();}}
@@ -4607,12 +4710,12 @@ function syncUI(){
  bj.classList.toggle('rdy',fdf);
  bh.classList.toggle('rdy',!!(G&&G.heat[0]>=100));
 }
-function resize(){var dpr=Math.min(window.devicePixelRatio||1,isSmall()?1.5:2),w=cv.clientWidth||960,W=Math.round(w*dpr),sh=cv.clientHeight||540,nv=(window.innerHeight>window.innerWidth&&w>0)?Math.max(270,Math.round(VW*sh/w)):270;if(nv!==VH)VH=nv;var H=Math.round(W*VH/VW);if(W>0&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H;}}
+function resize(){var dpr=Math.min(window.devicePixelRatio||1,Q.dpr),w=cv.clientWidth||960,W=Math.round(w*dpr),sh=cv.clientHeight||540,nv=(window.innerHeight>window.innerWidth&&w>0)?Math.max(270,Math.round(VW*sh/w)):270;if(nv!==VH)VH=nv;var H=Math.round(W*VH/VW);if(W>0&&(cv.width!==W||cv.height!==H)){cv.width=W;cv.height=H;}}
 var lastT=0;
 var SDT=0,FTS=16.7,PXT=0,PXB=1.7e6,PXBI=0;
 function frame(ts){
- var raw=Math.min(.05,(ts-lastT)/1000);if(!lastT||raw<0)raw=.016;lastT=ts;SDT=SDT?SDT*.75+raw*.25:raw;var dt=SDT;FDT=dt;if(!PXBI){PXBI=1;if(isSmall())PXB=6.5e5;}
- FTS=FTS*.94+raw*1000*.06;if(ts-PXT>1500&&!paused){PXT=ts;if(FTS>19.5&&PXB>4.5e5)PXB=Math.max(4.5e5,PXB*.8);else if(FTS<17.4&&PXB<1.7e6)PXB=Math.min(1.7e6,PXB*1.08);}
+ var raw=Math.min(.05,(ts-lastT)/1000);if(!lastT||raw<0)raw=.016;lastT=ts;SDT=SDT?SDT*.75+raw*.25:raw;var dt=SDT;FDT=dt;if(!PXBI){PXBI=1;PXB=Q.pxb;}
+ FTS=FTS*.94+raw*1000*.06;if(ts-PXT>1500&&!paused){PXT=ts;if(FTS>19.5&&PXB>4.5e5)PXB=Math.max(4.5e5,PXB*.8);else if(FTS<17.4&&PXB<Q.pxbMax)PXB=Math.min(Q.pxbMax,PXB*1.08);qWatch(FTS,ts);}
  try{resize();if(!paused){if(MP.on&&MP.role==='guest')mpGuestStep(dt);else{update(dt*GSPD);if(MP.on)mpHostSend(ts);}}draw();syncUI();if(G&&G.tb){var v=Math.round(G.tb[0]);if(v!==TB.shown){TB.shown=v;$('tbf').style.width=v+'%';$('tbar').classList.toggle('low',v<22);}}}catch(err){if(window.console)console.error(err);}
  requestAnimationFrame(frame);
 }
@@ -4832,7 +4935,7 @@ function mpOnData(m){
   else if(m.t==='end'&&MP.on){var w=G.score[0]>G.score[1];hidePlaybook();mpEnd(w);}
  }
 }
-window.__SB={setupPlay:function(){setupPlay();},fdLine:fdLine,MP:MP,mpOnData:mpOnData,mpSnap:mpSnap,theme:function(){ac();musNew(.5);MUSMODE=true;try{var d=themePhrase(AC.currentTime+.1,8,108,.04,true);}finally{MUSMODE=false;}return d;},showPB:function(){showPlaybook();},chant:function(k){ac();return chant(k);},vo:{n:function(){return Object.keys(VOB).length;},t:function(){return Object.keys(VOD).length;},ann:ann,left:function(){return AC?VOEND-AC.currentTime:-1;}},tour:{newBr:newBr,progress:progress,pending:pending,setRes:setRes,champion:champion,userLosses:userLosses,mTeams:mTeams,TORD:TORD,get T(){return T;},bracket:bracketScreen,trophy:trophyShow,end:tourEnd},get G(){return G;},update:update,newGame:newGame,choose:choose,IN:IN,TEAMS:TEAMS,draw:draw,syncUI:syncUI,nextPlay:nextPlay,setT:function(t){T=t;},FY:FY,PASS_LIST:PASS_LIST,RUN_LIST:RUN_LIST,DEF_LIST:DEF_LIST,PLAYS:PLAYS,DEFS:DEFS,byRole:byRole,ELIG:ELIG,drawArt:drawArt,showPlaybook:showPlaybook,startTournament:startTournament,OPTS:OPTS,PRESETS:PRESETS,bcost:bcost,TAGS:TAGS,cpuPlay:cpuPlay,cpuDef:cpuDef,kickoff:kickoff,snap:function(){if(G&&G.mode==='set')snapNow();},get ht(){return HT;},enter:function(){enterCall();},doConv:doConv,boost:function(v){TB.on=!!v;},setLvl:function(i){LVL=clamp(i|0,0,3);GSPD=LVLS[LVL][1];},getLvl:function(){return LVL;},lvls:LVLS,getGSPD:function(){return GSPD;}};
+window.__SB={setupPlay:function(){setupPlay();},fdLine:fdLine,MP:MP,mpOnData:mpOnData,mpSnap:mpSnap,theme:function(){ac();musNew(.5);MUSMODE=true;try{var d=themePhrase(AC.currentTime+.1,8,108,.04,true);}finally{MUSMODE=false;}return d;},showPB:function(){showPlaybook();},chant:function(k){ac();return chant(k);},vo:{n:function(){return Object.keys(VOB).length;},t:function(){return Object.keys(VOD).length;},ann:ann,left:function(){return AC?VOEND-AC.currentTime:-1;}},tour:{newBr:newBr,progress:progress,pending:pending,setRes:setRes,champion:champion,userLosses:userLosses,mTeams:mTeams,TORD:TORD,get T(){return T;},bracket:bracketScreen,trophy:trophyShow,end:tourEnd},get G(){return G;},update:update,newGame:newGame,choose:choose,IN:IN,TEAMS:TEAMS,draw:draw,syncUI:syncUI,nextPlay:nextPlay,setT:function(t){T=t;},FY:FY,PASS_LIST:PASS_LIST,RUN_LIST:RUN_LIST,DEF_LIST:DEF_LIST,PLAYS:PLAYS,DEFS:DEFS,byRole:byRole,ELIG:ELIG,drawArt:drawArt,showPlaybook:showPlaybook,startTournament:startTournament,OPTS:OPTS,PRESETS:PRESETS,bcost:bcost,TAGS:TAGS,cpuPlay:cpuPlay,cpuDef:cpuDef,kickoff:kickoff,snap:function(){if(G&&G.mode==='set')snapNow();},get ht(){return HT;},enter:function(){enterCall();},doConv:doConv,boost:function(v){TB.on=!!v;},setLvl:function(i){LVL=clamp(i|0,0,3);GSPD=LVLS[LVL][1];},getLvl:function(){return LVL;},lvls:LVLS,getGSPD:function(){return GSPD;},quality:{pick:pickTier,name:function(){return Q.name;},override:function(){return QOVR;},detected:function(){return QDET;},spec:function(){return {dpr:Q.dpr,aa:!!Q.aa,grass:Q.grass,pose:Q.pose,pxb:Q.pxb,pxbMax:Q.pxbMax};},sig:function(){return QSIG;}}};
 /* ============ 3D RENDERER (Three.js) : same game logic, new camera + low-poly players ============ */
 var R3=null,FDT=.016,GSPD=1.08,LVL=0,LVLS=[['WALK-ON',.92],['STARTER',1],['ALL-CONFERENCE',1.08],['ALL-AMERICAN',1.15]];
 try{var sl=+localStorage.getItem('csLvl');LVL=sl>=0&&sl<4&&localStorage.getItem('csLvl')!==null?sl:2;}catch(e){LVL=2;}GSPD=LVLS[LVL][1];
@@ -5039,7 +5142,7 @@ function init3D(){
   var gl=document.createElement('canvas');gl.id='gl3';gl.className='main';
   gl.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;background:#070a18;display:none';
   cv.parentNode.insertBefore(gl,cv);cv.style.position='relative';cv.style.background='transparent';
-  var rd=new THREE.WebGLRenderer({canvas:gl,antialias:!isSmall(),alpha:false,powerPreference:'high-performance'});
+  var rd=new THREE.WebGLRenderer({canvas:gl,antialias:!!Q.aa,alpha:false,powerPreference:'high-performance'});
   rd.setPixelRatio(1);
   var sc=new THREE.Scene();sc.background=new THREE.Color(0x070a18);sc.fog=new THREE.Fog(0x070a18,70,190);
   var cam3=new THREE.PerspectiveCamera(50,16/9,.5,400);
@@ -5067,7 +5170,7 @@ function init3D(){
    for(var i=0;i<24;i++){var x0=(10+i*5)*pw,wd=5*pw,g=c.createLinearGradient(x0,0,x0+wd,0),d=i%2;
     g.addColorStop(0,d?'#2c8234':'#276f2e');g.addColorStop(.5,d?'#34933d':'#2d7d35');g.addColorStop(1,d?'#2c8234':'#276f2e');c.fillStyle=g;c.fillRect(x0,fy0,wd,fy1-fy0);}
    /* blade grain: thousands of short strokes in the mowing direction */
-   c.lineWidth=1;for(var k=0,kb=isSmall()?3200:7000;k<kb;k++){var bx=10*pw+Math.random()*100*pw,by=fy0+Math.random()*(fy1-fy0),sh=((bx/pw-10)/5|0)%2;
+   c.lineWidth=1;for(var k=0,kb=Q.grass;k<kb;k++){var bx=10*pw+Math.random()*100*pw,by=fy0+Math.random()*(fy1-fy0),sh=((bx/pw-10)/5|0)%2;
     c.strokeStyle=Math.random()<.5?'rgba(150,220,120,'+(.05+Math.random()*.08)+')':'rgba(5,40,10,'+(.06+Math.random()*.1)+')';
     c.beginPath();c.moveTo(bx,by);c.lineTo(bx+(Math.random()-.5)*3,by+3+Math.random()*7);c.stroke();}
    c.fillStyle=c.createPattern(nzc,'repeat');c.globalAlpha=.35;c.fillRect(10*pw,fy0,100*pw,fy1-fy0);c.globalAlpha=1;
@@ -5412,7 +5515,7 @@ function init3D(){
       m.legs[q].p.rotation.z=S.th[q];m.legs[q].s.rotation.z=-S.fl[q];m.arms[q].p.rotation.z=S.ua[q];m.arms[q].f.rotation.z=S.fa[q]-S.ua[q];}
      m.hip.position.y=S.hy;m.torso.rotation.z=-S.lean;
      m.ball.visible=!!P.ball;m.crown.visible=!!p.legend&&!p.lying;
-     if(m.real){var foc=G.carrier||G.ctrl,near=!isSmall()||!foc||foc===p||dist(p,foc)<220||G.mode==='pre'||G.mode==='set'||G.mode==='td';m.real.visible=near;m.hip.visible=!near;if(near){poseReal(m,p,S,flare,php,aa,runng,spd);plant(m,p);}}
+     if(m.real){var foc=G.carrier||G.ctrl,near=!foc||foc===p||dist(p,foc)<Q.pose||G.mode==='pre'||G.mode==='set'||G.mode==='td';m.real.visible=near;m.hip.visible=!near;if(near){poseReal(m,p,S,flare,php,aa,runng,spd);plant(m,p);}}
      m.shadow.position.x=X3(p.x);m.shadow.position.z=Z3(p.y);m.shadow.scale.set(.78*(p.big?1.15:1)*(1-clamp((m.root.position.y+(m.gOff>0?m.gOff:0))*.25,0,.4)),.62*(p.big?1.15:1),1);m.shadow.rotation.z=-(m.h||0);
      m.root.visible=m.shadow.visible=true;
     }
