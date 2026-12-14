@@ -4480,7 +4480,7 @@ function trophyShow(){
 }
 function pauseGame(){
  if(!G||G.mode==='final'||paused)return;
- paused=true;pbEl.style.display='none';
+ resetFieldInputs();paused=true;pbEl.style.display='none';
  showMenu('<h3>PAUSED</h3><button class="mb" data-act="resume">RESUME</button><button class="mb" data-act="stats">STATS</button><button class="mb alt" data-act="quit">QUIT TO MENU</button>');
 }
 function resumeGame(){paused=false;hideMenu();if(G&&G.mode==='pre')pbEl.style.display='flex';}
@@ -4525,6 +4525,7 @@ menu.addEventListener('click',function(e){
 /* ============ input ============ */
 var zone=$('zone'),sbase=$('sbase'),sknob=$('sknob'),sid=null,ox=0,oy=0;
 zone.addEventListener('pointerdown',function(e){
+ if(sid!==null){e.preventDefault();return;}
  ac();sid=e.pointerId;zT=performance.now();zX=e.clientX;zY=e.clientY;try{zone.setPointerCapture(e.pointerId);}catch(x){}
  var r=zone.getBoundingClientRect();ox=e.clientX;oy=e.clientY;
  sbase.style.display='block';sbase.style.left=(ox-r.left-45)+'px';sbase.style.top=(oy-r.top-45)+'px';sknob.style.transform='translate(0,0)';
@@ -4539,7 +4540,8 @@ zone.addEventListener('pointermove',function(e){
 });
 var zT=0,zX=0,zY=0;
 function endStick(e){if(e.pointerId!==sid)return;sid=null;if(e.type==='pointerup'&&performance.now()-zT<280&&Math.hypot(e.clientX-zX,e.clientY-zY)<14)fieldTap(e);IN.mx=0;IN.my=0;sbase.style.display='none';}
-zone.addEventListener('pointerup',endStick);zone.addEventListener('pointercancel',endStick);zone.addEventListener('lostpointercapture',function(e){if(e.pointerId===sid){sid=null;IN.mx=0;IN.my=0;sbase.style.display='none';}});window.addEventListener('blur',function(){sid=null;IN.mx=0;IN.my=0;sbase.style.display='none';});document.addEventListener('visibilitychange',function(){sid=null;IN.mx=0;IN.my=0;sbase.style.display='none';});
+zone.addEventListener('pointerup',endStick);zone.addEventListener('pointercancel',endStick);zone.addEventListener('lostpointercapture',function(e){if(e.pointerId===sid){sid=null;IN.mx=0;IN.my=0;sbase.style.display='none';}});window.addEventListener('blur',resetFieldInputs);
+document.addEventListener('visibilitychange',function(){if(document.hidden)resetFieldInputs();});
 
 /* ============ stats / box score ============ */
 var STT=0;
@@ -4574,19 +4576,56 @@ function bindBtn(id,key){
  var up=function(){el.classList.remove('down');};
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',up);
 }
-['0','1','2','3','4'].forEach(function(k){var b=$('b'+k),dn=0,ht=null,pend=null,last=0;b.style.borderColor=RC[+k];b.style.color=RC[+k];
- b.addEventListener('pointerdown',function(e){ac();e.preventDefault();e.stopPropagation();dn=performance.now();b.classList.add('down');
-  var thr=G&&G.mode==='drop'&&G.off===0&&G.playO&&G.playO.type==='pass'&&G.carrier&&G.carrier.team===0&&G.carrier.role==='QB';
-  if(!thr){IN.pr.push(k);return;}
-  clearTimeout(ht);ht=setTimeout(function(){ht=null;if(G&&G.mode==='drop'){G.hold={k:+k,t:0};G.pops.push({x:G.carrier.x,y:G.carrier.y-38,t:.7,text:'AIM \u00b7 RELEASE',col:'#ff8a3d'});}},210);});
- function up(e){b.classList.remove('down');if(!dn)return;var wasHold=!ht&&G&&G.hold&&G.hold.k===+k;clearTimeout(ht);ht=null;dn=0;
-  var thr=G&&G.mode==='drop'&&G.off===0&&G.playO&&G.playO.type==='pass'&&G.carrier&&G.carrier.team===0&&G.carrier.role==='QB';
-  if(!thr){return;}
-  if(wasHold){var iw=inW();IN.pr.push('B'+k+':'+iw[0].toFixed(2)+':'+iw[1].toFixed(2));G.hold=null;return;}
-  var now=performance.now();
-  if(pend&&now-last<340){clearTimeout(pend);pend=null;IN.pr.push('Q'+k);last=0;return;}
-  last=now;pend=setTimeout(function(){pend=null;IN.pr.push(k);},170);}
- b.addEventListener('pointerup',up);b.addEventListener('pointercancel',function(){b.classList.remove('down');clearTimeout(ht);ht=null;dn=0;if(G)G.hold=null;});});
+var receiverResets=[],PASS_TAP_MS=230;
+function resetFieldInputs(){
+ sid=null;IN.mx=IN.my=0;IN.keys={};IN.pr.length=0;
+ sbase.style.display='none';
+ TB.on=TB.act=TB.prev=false;
+ if(G)G.hold=null;
+ receiverResets.forEach(function(reset){reset();});
+ ['bt','bj','bb','bh'].forEach(function(id){$(id).classList.remove('down');});
+}
+function passingNow(){
+ return !!(!paused&&G&&G.mode==='drop'&&G.off===0&&G.playO&&G.playO.type==='pass'&&G.carrier&&G.carrier.team===0&&G.carrier.role==='QB');
+}
+['0','1','2','3','4'].forEach(function(k){
+ var b=$('b'+k),owner=null,holdTimer=null,pending=null,twice=false,play=null,game=null;
+ b.style.borderColor=RC[+k];b.style.color=RC[+k];
+ function current(){return passingNow()&&game===G&&play===G.playO;}
+ function reset(){
+  clearTimeout(holdTimer);clearTimeout(pending);
+  pending=holdTimer=owner=play=game=null;twice=false;
+  b.classList.remove('down');
+  if(G&&G.hold&&G.hold.k===+k)G.hold=null;
+ }
+ receiverResets.push(reset);
+ b.addEventListener('pointerdown',function(e){
+  e.preventDefault();e.stopPropagation();
+  if(owner!==null||paused)return;
+  ac();twice=pending!==null&&current();clearTimeout(pending);pending=null;
+  owner=e.pointerId;game=G;play=G&&G.playO;b.classList.add('down');
+  if(e.isTrusted)try{b.setPointerCapture(owner);}catch(err){}
+  if(!passingNow()){IN.pr.push(k);play=null;return;}
+  holdTimer=setTimeout(function(){
+   holdTimer=null;
+   if(!current())return;
+   G.hold={k:+k,t:0};
+   G.pops.push({x:G.carrier.x,y:G.carrier.y-38,t:.7,text:'AIM · RELEASE',col:'#ff8a3d'});
+  },210);
+ });
+ b.addEventListener('pointerup',function(e){
+  if(owner!==e.pointerId)return;
+  owner=null;b.classList.remove('down');clearTimeout(holdTimer);holdTimer=null;
+  if(!current()){reset();return;}
+  if(G.hold&&G.hold.k===+k){
+   var iw=inW();IN.pr.push('B'+k+':'+iw[0].toFixed(2)+':'+iw[1].toFixed(2));reset();return;
+  }
+  if(twice){IN.pr.push('Q'+k);reset();return;}
+  pending=setTimeout(function(){pending=null;if(current())IN.pr.push(k);},PASS_TAP_MS);
+ });
+ function cancel(e){if(owner===e.pointerId)reset();}
+ b.addEventListener('pointercancel',cancel);b.addEventListener('lostpointercapture',cancel);
+});
 bindBtn('bj','j');bindBtn('bh','h');bindBtn('bb','c');
 (function(){var el=$('bt');el.addEventListener('pointerdown',function(e){ac();TB.on=true;el.classList.add('down');try{el.setPointerCapture(e.pointerId);}catch(x){}e.preventDefault();});
  var up=function(){TB.on=false;el.classList.remove('down');};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);})();
@@ -4630,7 +4669,7 @@ function keyVec(){
   requestAnimationFrame(poll);
   var pads=navigator.getGamepads?navigator.getGamepads():[],g=null;
   for(var i=0;i<pads.length;i++)if(pads[i]&&pads[i].connected){g=pads[i];break;}
-  if(!g){if(padOn){padOn=false;IN.mx=IN.my=0;document.body.classList.remove('pad');}return;}
+  if(!g){if(padOn){padOn=false;prev=[];resetFieldInputs();document.body.classList.remove('pad');}return;}
   var b=function(n){return !!(g.buttons[n]&&g.buttons[n].pressed);};
   var dn=function(n){return b(n)&&!prev[n];},up=function(n){return !b(n)&&prev[n];};
   var ax=g.axes[0]||0,ay=g.axes[1]||0,mag=Math.hypot(ax,ay),dx=0,dy=0;
@@ -4661,12 +4700,13 @@ function keyVec(){
   if(G.htShow){if(!HT.joined()){if(dn(0))HT.join();if(dn(1))HT.skip();}else{for(var hl=0;hl<4;hl++)if(dn(hl))HT.hit(hl);if(dn(8))HT.skip();}for(var k4=0;k4<g.buttons.length;k4++)prev[k4]=b(k4);return;}
   /* movement */
   if(mag>.2){var m2=Math.min(1,(mag-.2)/.8);IN.mx=ax/mag*m2;IN.my=ay/mag*m2;}
-  else if(dx||dy){IN.mx=dx;IN.my=dy;}
+  else if(dx||dy){var norm=Math.hypot(dx,dy);IN.mx=dx/norm;IN.my=dy/norm;}
   else if(padOn&&(IN.mx||IN.my)&&sid===null){IN.mx=0;IN.my=0;}
   var th=thrCtx();
   var map=th?[[0,'b0'],[1,'b1'],[2,'b2'],[3,'b3'],[5,'b4'],[4,'bh']]:[[0,'bj'],[1,'bb'],[4,'bh']];
   map.forEach(function(m){var el=$(m[1]);if(dn(m[0]))pe(el,'pointerdown');if(up(m[0]))pe(el,'pointerup');});
-  var tb=$('bt');if(dn(7)||dn(10)||dn(6))pe(tb,'pointerdown');if(up(7)||up(10)||up(6))pe(tb,'pointerup');
+  var tb=$('bt'),turbo=b(7)||b(10)||b(6),wasTurbo=prev[7]||prev[10]||prev[6];
+  if(turbo&&!wasTurbo)pe(tb,'pointerdown');if(!turbo&&wasTurbo)pe(tb,'pointerup');
   for(var k3=0;k3<g.buttons.length;k3++)prev[k3]=b(k3);
  }
  window.addEventListener('gamepadconnected',function(){padOn=true;});
