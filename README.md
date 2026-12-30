@@ -6,6 +6,10 @@ Play: https://classicseason.deezilgreezil.com/
 
 Built from Friday Night Lights: 254 Edition. Starters come from each school's 2025 football roster page (see ROSTERS.md). Team ratings are game ratings only. Announcer: Deezil Greezil.
 
+## Looks
+
+The game opens in the drawn anime look. **LOOK** on the title and pause menus, **L** on a keyboard or **View** on a controller switches to the earlier 3D look and back at any time, and the choice is remembered on that device. The look changes the picture only: plays, rules, scores and online games are the same in both, and two online players can each use their own. The version before this look is kept on the `before-anime` branch.
+
 ## Halftime show
 
 At the half, two fictional house bands take the field: the home band in the home team's colours on the left, the visitors on the right. They trade sections for about 45 seconds: entrance, home feature, visitors' answer, drumline battle, finale.
