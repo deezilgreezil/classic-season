@@ -16,5 +16,5 @@ At the half, two fictional house bands take the field: the home band in the home
 
 - Press **A** (or tap JOIN THE BAND) to play along: hit A, B, X and Y on the beat. Band hype adds up to 45 HEAT for the second half.
 - Press **B** (or tap SKIP SHOW) to go straight to the second-half kickoff.
-- Band members and instruments are the game's own 3D models in `band3d/`, loaded during the 2nd quarter. The music is the recorded band clips in `audio/band/`, so new clips added to `audio/manifest.json` are used here too.
+- In the anime look the bands, dancers, flags and drum majors are drawn in code and dance on the beat, with cameras down on the field, so nothing extra is downloaded. In the earlier look, band members and instruments are the game's own 3D models in `band3d/`, loaded during the 2nd quarter. The music is the recorded band clips in `audio/band/`, so new clips added to `audio/manifest.json` are used here too.
 - Without WebGL the show falls back to a 2D version with the same rhythm game.
