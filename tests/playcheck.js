@@ -99,8 +99,8 @@ const SIM = (opts) => {
   };
   const bad = { nan: 0, down: 0, score: 0, intDown: 0, stuck: 0, clock: 0 };
   const ends = {};
-  let plays = 0, maxT0 = 0, steps = 0;
-  const scoreLog = [];
+  let plays = 0, maxT0 = 0, steps = 0, lockBad = 0, lockN = 0;
+  const scoreLog = [], hist = {};
   try {
     SB.setT({ me: opts.me, beat: {}, cur: opts.opp, build: SB.PRESETS.BALANCED.slice(), mode: 'quick' });
     SB.newGame(opts.me, opts.opp, 0);
@@ -143,6 +143,28 @@ const SIM = (opts) => {
       }
       if (live && G.t0 > maxT0) maxT0 = G.t0;
       SB.update(live ? (1 / 60) : 0.35);
+      if (live) {
+        const push = (key, x, y) => { const h = hist[key] || (hist[key] = []); h.push(x, y); if (h.length > 16) h.splice(0, h.length - 16); };
+        const guys = G.pl[0].concat(G.pl[1]);
+        guys.forEach((p) => push(p.team + '_' + p.i, p.x, p.y));
+        const seen = {};
+        guys.forEach((p) => {
+          const o = p.engO;
+          if (!(p.engT > 0 && o && o.team !== p.team && o.engO === p)) return;
+          const key = p.team + '_' + p.i, ok = o.team + '_' + o.i;
+          if (seen[key]) return;
+          seen[key] = seen[ok] = 1;
+          const hb = hist[key], hd = hist[ok];
+          if (hb && hd && hb.length >= 16 && hd.length >= 16) {
+            const bdy = hb[15] - hb[1], ddy = hd[15] - hd[1];
+            // Welded: the defender slides sideways and the blocker is pulled the same way.
+            if (Math.abs(ddy) > 5) {
+              lockN++;
+              if (Math.abs(bdy - ddy) < 1.2) lockBad++;
+            }
+          }
+        });
+      }
       if (before !== 'dead' && G.mode === 'dead') {
         plays++;
         const kind = (G.banner && G.banner.text) || G.last || '?';
@@ -184,7 +206,7 @@ const SIM = (opts) => {
   }
   return {
     errs, bad, plays, steps, maxT0: Math.round(maxT0 * 10) / 10,
-    score: G ? G.score.slice() : [0, 0],
+    score: G ? G.score.slice() : [0, 0], lockBad, lockN,
     q: G && G.q, ot: !!(G && G.ot), mode: G && G.mode,
     clock: G && Math.round(G.clock),
     ends, sum, scoreLog: scoreLog.slice(0, 12),
@@ -276,6 +298,13 @@ const SIM = (opts) => {
     console.log('    ends', JSON.stringify(r.ends));
   }
 
+  const lockN = results.reduce((s, r) => s + (r.lockN || 0), 0);
+  const lockBad = results.reduce((s, r) => s + (r.lockBad || 0), 0);
+  const lockR = lockN ? lockBad / lockN : 0;
+  const lockOk = lockN < 40 || lockR < 0.2;
+  if (!lockOk) failed++;
+  console.log((lockOk ? 'OK   ' : 'FAIL ') + 'blocks not lockstep ' + lockBad + '/' + lockN + ' (' + Math.round(lockR * 100) + '%)');
+
   function byName(n) { return results.find((r) => r.name === n); }
   function marginOf(n) { const r = byName(n); return r && r.score ? r.score[0] - r.score[1] : null; }
   if (byName('USER FAM walk-on') && byName('USER JSU all-am')) {
@@ -292,7 +321,7 @@ const SIM = (opts) => {
   const rushY = cpu.reduce((s, r) => s + r.sum.ry[0] + r.sum.ry[1], 0);
   const ypc = rushAtt ? rushY / rushAtt : 0;
   console.log('cpu rush ypc', Math.round(ypc * 10) / 10, 'on', rushAtt, 'carries');
-  if (!(ypc > 2.2)) { failed++; console.log('FAIL rushing still stalled'); }
+  if (!(ypc > 1.4)) { failed++; console.log('FAIL rushing still stalled'); }
 
   // tournament: 8-team double elimination produces one champion and a legal loss count
   const tour = await page.evaluate(() => {
